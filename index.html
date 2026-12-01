@@ -500,18 +500,29 @@ section.block { padding-block: 56px; border-top: 1px solid var(--line); }
           </div>
         </article>
 
-        <div class="proj-grid two">
-          <article class="proj">
-            <div class="proj-meta"><span class="label">2026</span><span class="label">Hardware</span></div>
+        <article class="featured proj nofig adc">
+          <div class="txt">
+            <div class="proj-meta"><span class="label">ENSEIRB-MATMECA · 2026 · in progress</span><span class="label">Analog · Proteus · team of 2</span></div>
             <h3>Optoelectronic FSK transmission link</h3>
-            <p>The complete one-way optical link, from modulation to demodulation: an FSK modulator and LED driver on the transmit side; photodiode reception with amplification and band-pass filtering against ambient light, then envelope-detection demodulation and output shaping on the receive side.</p>
+            <p>A one-way infrared data link for 1200-baud digital data, built to a spec of more than 30 cm range, a single 5 V supply and robustness to room lighting. Each bit is sent as light flashing at 5 kHz or 20 kHz (frequency-shift keying). The receiver tells the two apart with band-pass filters, far above the 100 Hz flicker of the lamps.</p>
+            <p>The transmitter is designed, simulated in Proteus and laid out on a double-sided PCB. A 7805 regulator makes the 5 V rail from a 9 V battery. An NE555 oscillator has its frequency switched by a PNP transistor on the logic input, and a BS170 MOSFET switches about 90 mA through a 940 nm infrared LED. On the breadboard the oscillator gives full 4.8 V pulses. A divide-by-two flip-flop, studied in simulation, would bring the duty cycle to 50 % and remove the 20 kHz harmonic from the 5 kHz tone. The photodiode receiver and its filters are in progress.</p>
             <dl class="spec">
-              <div><dt>Data rate</dt><dd>1200 baud</dd></div>
-              <div><dt>Link distance</dt><dd>30 cm free space</dd></div>
-              <div><dt>Supply</dt><dd>single 5 V</dd></div>
+              <div><dt>Data rate</dt><dd>1200 baud FSK</dd></div>
+              <div><dt>Tones</dt><dd>5 kHz / 20 kHz</dd></div>
+              <div><dt>Emitter</dt><dd>940 nm IR LED, ≈ 90 mA</dd></div>
+              <div><dt>Supply</dt><dd>9 V battery → 7805 → 5 V</dd></div>
             </dl>
-            <ul class="tags"><li>FSK</li><li>Optoelectronics</li><li>Filters</li><li>TX / RX chain</li></ul>
-          </article>
+            <ul class="tags"><li>FSK</li><li>NE555</li><li>Optoelectronics</li><li>Band-pass filters</li><li>Proteus</li><li>PCB</li></ul>
+          </div>
+          <div class="adc-gallery">
+              <figure class="span2"><a href="img/opto-tx-schematic.png" target="_blank" rel="noopener"><img src="img/opto-tx-schematic.png" alt="Transmitter schematic: PNP input transistor switching the NE555 timing resistor, NE555 astable, BS170 MOSFET driving the infrared LED" loading="lazy"></a><figcaption>Transmitter: input transistor Q1 → NE555 → BS170 LED driver</figcaption></figure>
+              <figure><a href="img/opto-tx-pcb3d.jpg" target="_blank" rel="noopener"><img src="img/opto-tx-pcb3d.jpg" alt="3D view of the transmitter PCB with BNC input, NE555, 7805 regulator and LED" loading="lazy"></a><figcaption>3D view of the transmitter board (Proteus ARES)</figcaption></figure>
+              <figure><a href="img/opto-tx-pcb.jpg" target="_blank" rel="noopener"><img src="img/opto-tx-pcb.jpg" alt="Double-sided PCB layout of the transmitter, top tracks in red and bottom in blue" loading="lazy"></a><figcaption>Double-sided layout: power 0.76 mm, signals 0.38 mm</figcaption></figure>
+              <figure class="span2"><a href="img/opto-tx-scope.jpg" target="_blank" rel="noopener"><img src="img/opto-tx-scope.jpg" alt="Oscilloscope: square input on channel 1 and NE555 output pulses on channel 2, 4.28 kHz measured" loading="lazy"></a><figcaption>Breadboard test: input (yellow) and NE555 output pulses (blue), 4.8 V peak to peak</figcaption></figure>
+          </div>
+        </article>
+
+        <div class="proj-grid" style="grid-template-columns:minmax(0,1fr)">
           <article class="proj">
             <div class="proj-meta"><span class="label">2026</span><span class="label">SPICE</span></div>
             <h3>4-bit R-2R DAC with sample-and-hold deglitching</h3>
