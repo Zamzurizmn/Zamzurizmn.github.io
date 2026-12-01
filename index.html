@@ -538,6 +538,26 @@ section.block { padding-block: 56px; border-top: 1px solid var(--line); }
 
         <article class="featured proj nofig adc">
           <div class="txt">
+            <div class="proj-meta"><span class="label">ENSEIRB-MATMECA · Oct–Nov 2026</span><span class="label">VHDL · Artix-7 · team of 2</span></div>
+            <h3>Tilt-controlled maze game: SPI accelerometer to VGA</h3>
+            <p>A maze game written in VHDL for a Nexys 4 board (Xilinx Artix-7). Tilting the board rolls a ball through a maze shown on a VGA screen. The board's ADXL362 accelerometer is read over SPI. A physics block turns the tilt into a velocity with friction and moves the ball one pixel at a time, stopping it when a wall is in the way. The video path draws the maze and the ball into a 320×240 frame buffer, shown on screen at 640×480.</p>
+            <p>The design has three parts: tilt input, game logic (physics, collision, game tick) and video. We built it up session by session: a VGA test pattern, an image from ROM, the maze, a ball moved with the push buttons, wall collisions, then accelerometer control.</p>
+            <dl class="spec">
+              <div><dt>Target</dt><dd>Artix-7 (Nexys 4)</dd></div>
+              <div><dt>Input</dt><dd>ADXL362 over SPI</dd></div>
+              <div><dt>Maze</dt><dd>20 × 15 cells of 16 px</dd></div>
+              <div><dt>Display</dt><dd>VGA 640×480, 12-bit colour</dd></div>
+            </dl>
+            <ul class="tags"><li>VHDL</li><li>Vivado</li><li>SPI</li><li>VGA</li><li>Frame buffer</li><li>GHDL</li></ul>
+          </div>
+          <div class="adc-gallery">
+              <figure class="span2"><a href="img/maze-architecture.png" target="_blank" rel="noopener"><img src="img/maze-architecture.png" alt="Block diagram: accelerometer SPI input feeding the physics and collision logic, which positions the ball drawn by the VGA frame-buffer path" loading="lazy"></a><figcaption>Architecture: tilt input → game logic → video</figcaption></figure>
+              <figure><a href="img/maze-vga-frame.png" target="_blank" rel="noopener"><img src="img/maze-vga-frame.png" alt="640 by 480 VGA frame: black maze walls on white, blue ball at the top-left entrance" loading="lazy"></a><figcaption>VGA output frame from a GHDL simulation of the top level: the maze and the ball at its start position</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="featured proj nofig adc">
+          <div class="txt">
             <div class="proj-meta"><span class="label">ENSEIRB-MATMECA · Oct 2026</span><span class="label">VHDL · Artix-7</span></div>
             <h3>FPGA audio player: UART-loaded RAM, volume control and PWM DAC</h3>
             <p>An MP3-style audio player written in VHDL for a Nexys 4 board (Xilinx Artix-7). A PC sends a song to the FPGA over the USB serial link. The FPGA stores it in its internal block RAM and plays it on the audio jack through a PWM digital-to-analog converter. The push buttons control play, pause, reverse, restart and nine volume levels, and the 7-segment display shows the play time, volume and current state.</p>
