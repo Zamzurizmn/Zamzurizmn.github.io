@@ -400,13 +400,14 @@ section.block { padding-block: 56px; border-top: 1px solid var(--line); }
           <div class="txt">
             <div class="proj-meta"><span class="label">Featured · 2026</span><span class="label">350 nm CMOS</span></div>
             <h3>Negative-resistance LC oscillator at 433 MHz</h3>
-            <p>A cross-coupled NMOS pair whose negative resistance (−2/g<sub>m</sub>) cancels the losses of two 10 nH, Q<sub>L</sub> = 20 inductors (r<sub>L</sub> = 1.36 Ω, R<sub>T</sub> ≈ 544 Ω) resonating with 6.76 pF across the outputs, biased by a 2.2 mA current-mirror tail. Specification: V<sub>out,pp</sub> &gt; 1 V, phase noise &lt; −110 dBc/Hz at 100 kHz and I<sub>bias</sub> &lt; 5 mA from 3.3 V.</p>
-            <p>I sized the devices by hand with g<sub>m</sub> set to twice the start-up value, then verified the tank (S-parameters), start-up, amplitude and phase noise with tran, PSS and pnoise in Spectre, comparing each result to theory.</p>
+            <p>A cross-coupled NMOS pair (W/L = 77.95/0.35 µm) whose negative resistance (−2/g<sub>m</sub>) cancels the losses of two 10 nH, Q<sub>L</sub> = 20 inductors (r<sub>L</sub> = 1.36 Ω, R<sub>T</sub> ≈ 544 Ω per side). They resonate with 6.76 pF across the outputs at 432.8 MHz. A 1:1 NMOS current mirror (155.6/0.35 µm) sets the tail current from a 2.2 mA reference. Specification: V<sub>out,pp</sub> &gt; 1 V, phase noise &lt; −110 dBc/Hz at 100 kHz and I<sub>bias</sub> &lt; 5 mA from 3.3 V.</p>
+            <p>I sized the devices by hand for a wide start-up margin. In the DC operating point each transistor has g<sub>m</sub> = 7.34 mS, so g<sub>m</sub>·R<sub>T</sub> ≈ 4, where oscillation only needs more than 1. I then verified the tank (S-parameters), start-up, amplitude and phase noise with tran, PSS and pnoise in Spectre, comparing each result to theory. The operating point also shows the mirror delivering 2.49 mA instead of 2.2 mA (+13 %). Its output sits at 2.07 V against 0.84 V on the diode side, so channel-length modulation at L = 0.35 µm raises the copy.</p>
             <dl class="spec">
               <div><dt>Oscillation frequency</dt><dd>433 MHz</dd></div>
               <div><dt>Diff. amplitude (PSS) · spec &gt; 1 V</dt><dd>1.75 V</dd></div>
               <div><dt>Phase noise @ 100 kHz · spec &lt; −110</dt><dd>−118.8 dBc/Hz</dd></div>
-              <div><dt>Supply / bias current · spec &lt; 5 mA</dt><dd>3.3 V / 2.2 mA</dd></div>
+              <div><dt>Supply current at 3.3 V · spec &lt; 5 mA</dt><dd>4.69 mA (2.49 mA tail)</dd></div>
+              <div><dt>g<sub>m</sub> per device · start-up margin</dt><dd>7.34 mS · g<sub>m</sub>R<sub>T</sub> ≈ 4</dd></div>
             </dl>
             <ul class="tags"><li>Cadence Virtuoso</li><li>Spectre PSS</li><li>pnoise</li><li>S-param</li></ul>
           </div>
@@ -448,9 +449,9 @@ section.block { padding-block: 56px; border-top: 1px solid var(--line); }
               <text class="sch-t k" x="190" y="93">Vout−</text>
               <text class="sch-t" x="52" y="145" text-anchor="end">M1</text>
               <text class="sch-t" x="188" y="145">M2</text>
-              <text class="sch-t" x="136" y="199">I_bias 2.2 mA</text>
+              <text class="sch-t" x="136" y="199">I_tail 2.49 mA</text>
             </svg>
-            <figcaption>Cross-coupled NMOS core, R<sub>T</sub> ≈ 544 Ω tank</figcaption>
+            <figcaption>Cross-coupled NMOS core (77.95/0.35 µm), R<sub>T</sub> ≈ 544 Ω per side</figcaption>
           </figure>
           <figure class="fig wide simfig" style="margin:0">
             <div class="sim-row">
