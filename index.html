@@ -557,7 +557,7 @@ section.block { padding-block: 56px; border-top: 1px solid var(--line); }
             <p>A maze game written in VHDL for a Nexys 4 board (Xilinx Artix-7). Tilting the board rolls a ball through a maze shown on a VGA screen. The board's ADXL362 accelerometer is read over SPI. A physics block turns the tilt into a velocity with friction and moves the ball one pixel at a time, stopping it when a wall is in the way. The video path draws the maze and the ball into a 320×240 frame buffer, shown on screen at 640×480.</p>
             <p>The design has three parts: tilt input, game logic (physics, collision, game tick) and video. We built it up session by session: a VGA test pattern, an image from ROM, the maze, a ball moved with the push buttons, wall collisions, then accelerometer control.</p>
             <dl class="spec">
-              <div><dt>Target</dt><dd>Artix-7 (Nexys 4)</dd></div>
+              <div><dt>Target</dt><dd>Artix-7 XC7A100T (Nexys 4)</dd></div>
               <div><dt>Input</dt><dd>ADXL362 over SPI</dd></div>
               <div><dt>Maze</dt><dd>20 × 15 cells of 16 px</dd></div>
               <div><dt>Display</dt><dd>VGA 640×480, 12-bit colour</dd></div>
