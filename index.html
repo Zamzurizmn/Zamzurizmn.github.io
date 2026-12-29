@@ -505,23 +505,27 @@ section.block { padding-block: 56px; border-top: 1px solid var(--line); }
 
         <article class="featured proj nofig adc">
           <div class="txt">
-            <div class="proj-meta"><span class="label">ENSEIRB-MATMECA · 2026 · in progress</span><span class="label">Analog · Proteus · team of 2</span></div>
+            <div class="proj-meta"><span class="label">ENSEIRB-MATMECA · 2026</span><span class="label">Analog · Proteus · team of 2</span></div>
             <h3>Optoelectronic FSK transmission link</h3>
-            <p>A one-way infrared data link for 1200-baud digital data, built to a spec of more than 30 cm range, a single 5 V supply and robustness to room lighting. Each bit is sent as light flashing at 5 kHz or 20 kHz (frequency-shift keying). The receiver tells the two apart with band-pass filters, far above the 100 Hz flicker of the lamps.</p>
-            <p>The transmitter is designed, simulated in Proteus and laid out on a double-sided PCB. A 7805 regulator makes the 5 V rail from a 9 V battery. An NE555 oscillator has its frequency switched by a PNP transistor on the logic input, and a BS170 MOSFET switches about 90 mA through a 940 nm infrared LED. On the breadboard the oscillator gives full 4.8 V pulses. A divide-by-two flip-flop, studied in simulation, would bring the duty cycle to 50 % and remove the 20 kHz harmonic from the 5 kHz tone. The photodiode receiver and its filters are in progress.</p>
+            <p>A one-way infrared data link for 1200-baud digital data, built to a spec of more than 30 cm range, a single 5 V supply and robustness to room lighting. Each bit is sent as light flashing at 5 kHz or 20 kHz (frequency-shift keying), far above the 100 Hz flicker of the lamps. Both boards were designed and simulated in Proteus, laid out as double-sided PCBs, assembled and measured.</p>
+            <p>In the transmitter, a PNP transistor on the logic input switches the timing resistor of an NE555 oscillator, and a BS170 MOSFET drives a 940 nm infrared LED at about 90 mA. In the receiver, a photodiode feeds a transimpedance amplifier and an inverting gain stage. Two parallel-LC band-pass filters (5 kHz and 20 kHz) follow, each with a peak detector, and a comparator picks the stronger channel.</p>
+            <p>On the boards, both tones reach the receiver within 2 %. The transimpedance stage, the amplifier (measured gain 10.4 for 10 designed) and the peak detectors all work, and at the high tone the 20 kHz channel wins by at least 16 dB. The link does not yet return the bits, and the measurements found why. The 20 kHz filter had a 100 mH coil fitted instead of 10 mH, which tunes it near 6 kHz. The transmitter also runs at 4.53 and 13.91 kHz instead of 5 and 20 kHz, with short pulses rich in harmonics. The fixes are a correct coil, a divide-by-two flip-flop for a 50 % duty cycle, and a mid-supply reference under the LC filters.</p>
             <dl class="spec">
               <div><dt>Data rate</dt><dd>1200 baud FSK</dd></div>
-              <div><dt>Tones</dt><dd>5 kHz / 20 kHz</dd></div>
+              <div><dt>Tones, designed · measured</dt><dd>5 / 20 kHz · 4.53 / 13.91 kHz</dd></div>
               <div><dt>Emitter</dt><dd>940 nm IR LED, ≈ 90 mA</dd></div>
-              <div><dt>Supply</dt><dd>9 V battery → 7805 → 5 V</dd></div>
+              <div><dt>Receiver chain</dt><dd>photodiode → TIA → ×10 → 2 LC filters</dd></div>
+              <div><dt>Supply</dt><dd>9 V battery → 7805 → 5 V, both boards</dd></div>
             </dl>
-            <ul class="tags"><li>FSK</li><li>NE555</li><li>Optoelectronics</li><li>Band-pass filters</li><li>Proteus</li><li>PCB</li></ul>
+            <ul class="tags"><li>FSK</li><li>NE555</li><li>Transimpedance amplifier</li><li>LC band-pass filters</li><li>Peak detection</li><li>Proteus</li><li>PCB</li></ul>
           </div>
           <div class="adc-gallery">
               <figure class="span2"><a href="img/opto-tx-schematic.png" target="_blank" rel="noopener"><img src="img/opto-tx-schematic.png" alt="Transmitter schematic: PNP input transistor switching the NE555 timing resistor, NE555 astable, BS170 MOSFET driving the infrared LED" loading="lazy"></a><figcaption>Transmitter: input transistor Q1 → NE555 → BS170 LED driver</figcaption></figure>
-              <figure><a href="img/opto-tx-pcb3d.jpg" target="_blank" rel="noopener"><img src="img/opto-tx-pcb3d.jpg" alt="3D view of the transmitter PCB with BNC input, NE555, 7805 regulator and LED" loading="lazy"></a><figcaption>3D view of the transmitter board (Proteus ARES)</figcaption></figure>
-              <figure><a href="img/opto-tx-pcb.jpg" target="_blank" rel="noopener"><img src="img/opto-tx-pcb.jpg" alt="Double-sided PCB layout of the transmitter, top tracks in red and bottom in blue" loading="lazy"></a><figcaption>Double-sided layout: power 0.76 mm, signals 0.38 mm</figcaption></figure>
-              <figure class="span2"><a href="img/opto-tx-scope.jpg" target="_blank" rel="noopener"><img src="img/opto-tx-scope.jpg" alt="Oscilloscope: square input on channel 1 and NE555 output pulses on channel 2, 4.28 kHz measured" loading="lazy"></a><figcaption>Breadboard test: input (yellow) and NE555 output pulses (blue), 4.8 V peak to peak</figcaption></figure>
+              <figure><a href="img/opto-tx-board.jpg" target="_blank" rel="noopener"><img src="img/opto-tx-board.jpg" alt="Assembled transmitter board under test with an oscilloscope probe and a red test LED" loading="lazy"></a><figcaption>Transmitter board under test (red LED for visual checks)</figcaption></figure>
+              <figure class="span2"><a href="img/opto-tx-bfsk.jpg" target="_blank" rel="noopener"><img src="img/opto-tx-bfsk.jpg" alt="Two oscilloscope captures of the NE555 output on the board: 4.529 kHz and 13.91 kHz" loading="lazy"></a><figcaption>Transmitter output on the board: 4.53 kHz and 13.91 kHz</figcaption></figure>
+              <figure><a href="img/opto-rx-board.jpg" target="_blank" rel="noopener"><img src="img/opto-rx-board.jpg" alt="Assembled receiver board with photodiode, op-amps, coils and test points" loading="lazy"></a><figcaption>Assembled receiver board</figcaption></figure>
+              <figure><a href="img/opto-rx-pcb3d.jpg" target="_blank" rel="noopener"><img src="img/opto-rx-pcb3d.jpg" alt="3D view of the receiver PCB" loading="lazy"></a><figcaption>Receiver PCB, 3D view (Proteus ARES)</figcaption></figure>
+              <figure class="span2"><a href="img/opto-rx-filters.jpg" target="_blank" rel="noopener"><img src="img/opto-rx-filters.jpg" alt="Oscilloscope captures of the two filter outputs at 14 kHz: noise on the 5 kHz channel, 156 mV on the 20 kHz channel" loading="lazy"></a><figcaption>Filter outputs at the high tone: the 5 kHz channel shows only noise, the 20 kHz channel 156 mV</figcaption></figure>
           </div>
         </article>
 
